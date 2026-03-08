@@ -103,7 +103,7 @@ const Dashboard = () => {
         <div className="absolute inset-1 bg-slate-900 rounded-full"></div>
         <div className="absolute inset-0 border-4 border-transparent border-t-cyan-400 border-r-blue-400 rounded-full animate-spin"></div>
       </div>
-      <p className="mt-8 text-white/70 font-bold tracking-tight animate-pulse text-lg">Loading your career data...</p>
+      <p className="mt-8 text-gray-700 font-bold tracking-tight animate-pulse text-lg">Loading your career data...</p>
     </div>
   );
 
@@ -115,16 +115,16 @@ const Dashboard = () => {
           <div className="inline-block px-4 py-2 rounded-full bg-gradient-to-r from-cyan-500/20 to-blue-500/20 backdrop-blur border border-cyan-400/30 mb-5">
             <span className="text-xs font-black uppercase tracking-widest text-cyan-300">Career Pipeline</span>
           </div>
-          <h1 className="text-6xl lg:text-7xl font-black text-white tracking-tighter mb-4 leading-none">
-            Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-500">Journey</span>
+          <h1 className="text-6xl lg:text-7xl font-black text-gray-900 tracking-tight mb-4">
+            Your <span className="text-blue-600">Journey</span>
           </h1>
-          <p className="text-white/60 font-semibold text-lg max-w-2xl leading-relaxed">
+          <p className="text-gray-600 font-semibold text-lg max-w-2xl leading-relaxed">
             Track, manage, and optimize your internship and job applications in one powerful dashboard.
           </p>
         </div>
         <button 
           onClick={() => setShowAddModal(true)}
-          className="group relative inline-flex items-center px-8 py-4 bg-gradient-to-r from-cyan-500 to-blue-600 text-white text-lg font-black rounded-2xl transition-all hover:shadow-2xl hover:shadow-cyan-500/50 hover:-translate-y-1 active:scale-95 shadow-lg shadow-cyan-500/30 uppercase tracking-wider"
+          className="group relative inline-flex items-center px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white text-lg font-black rounded-2xl transition-all hover:shadow-2xl hover:shadow-cyan-500/50 hover:-translate-y-1 active:scale-95 shadow-lg shadow-cyan-500/30 uppercase tracking-wider"
         >
           <Plus className="w-6 h-6 mr-2 group-hover:rotate-90 transition-transform duration-300" />
           Add Application
@@ -132,14 +132,14 @@ const Dashboard = () => {
       </div>
 
       {/* Stats Board */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
         {[
           { label: 'Total Applications', value: summary?.total || 0, color: 'from-cyan-500 to-blue-600', icon: Briefcase, desc: 'Applications tracked' },
           { label: 'Active Status', value: (summary?.total || 0) - (summary?.Rejected || 0), color: 'from-blue-500 to-purple-600', icon: TrendingUp, desc: 'Active opportunities' },
           { label: 'Success Rate', value: summary?.total ? Math.round(((summary?.Offered || 0) / summary.total) * 100) + '%' : '0%', color: 'from-purple-500 to-pink-600', icon: ArrowUpRight, desc: 'Offer conversion' },
           { label: 'Interviewing', value: summary?.Interviewing || 0, color: 'from-pink-500 to-rose-600', icon: MessageSquare, desc: 'In progress' }
         ].map((stat, i) => (
-          <div key={i} className="group relative overflow-hidden bg-white/5 backdrop-blur border border-white/10 p-6 rounded-2xl hover:bg-white/10 transition-all duration-300">
+          <div key={i} className="group relative overflow-hidden bg-white border border-gray-200 p-6 rounded-2xl hover:shadow-lg transition-all duration-300">
             <div className={`absolute inset-0 bg-gradient-to-br ${stat.color} opacity-0 group-hover:opacity-20 transition-opacity`}></div>
             <div className="relative">
               <div className="flex justify-between items-start mb-4">
@@ -149,8 +149,8 @@ const Dashboard = () => {
                 <span className={`text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r ${stat.color}`}>{stat.value}</span>
               </div>
               <div>
-                <p className="text-xs font-black text-white/90 uppercase tracking-widest">{stat.label}</p>
-                <p className="text-xs font-semibold text-white/50 mt-1">{stat.desc}</p>
+                <p className="text-xs font-black text-gray-700 uppercase tracking-widest">{stat.label}</p>
+                <p className="text-xs font-semibold text-gray-500 mt-1">{stat.desc}</p>
               </div>
             </div>
           </div>
@@ -164,7 +164,7 @@ const Dashboard = () => {
           <input 
             type="text" 
             placeholder="Search companies, roles..."
-            className="w-full pl-12 pr-6 py-4 bg-white/5 border border-white/10 rounded-xl focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500 outline-none transition backdrop-blur font-semibold text-white placeholder-white/40 text-lg"
+            className="w-full pl-12 pr-6 py-3 bg-white border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition font-medium text-gray-900 placeholder-gray-400"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
@@ -172,13 +172,13 @@ const Dashboard = () => {
         <div className="inline-flex items-center space-x-2 bg-white/5 backdrop-blur p-2 border border-white/10 rounded-xl">
           <button 
             onClick={() => setViewMode('list')}
-            className={`flex items-center px-5 py-2.5 rounded-lg font-bold text-sm uppercase tracking-wider transition-all ${viewMode === 'list' ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-lg shadow-cyan-500/30' : 'text-white/60 hover:text-white'}`}
+            className="text-xs font-semibold text-gray-500 uppercase tracking-wider"
           >
             <ListIcon className="w-4 h-4 mr-2" /> List
           </button>
           <button 
             onClick={() => setViewMode('grid')}
-            className={`flex items-center px-5 py-2.5 rounded-lg font-bold text-sm uppercase tracking-wider transition-all ${viewMode === 'grid' ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-lg shadow-cyan-500/30' : 'text-white/60 hover:text-white'}`}
+            className="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm hover:bg-gray-50 hover:shadow-md transition"
           >
             <LayoutGrid className="w-4 h-4 mr-2" /> Grid
           </button>
@@ -188,18 +188,15 @@ const Dashboard = () => {
       {/* Data Visualization */}
       {filteredApplications.length === 0 ? (
         <div className="relative overflow-hidden bg-gradient-to-br from-white/10 to-white/5 backdrop-blur border border-white/10 rounded-3xl p-20 text-center flex flex-col items-center">
-          <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/5 via-transparent to-purple-500/5 pointer-events-none"></div>
+          <div className="text-gray-600"></div>
           <div className="relative">
             <div className="w-24 h-24 bg-gradient-to-br from-cyan-500/20 to-blue-500/20 rounded-full flex items-center justify-center mb-8 mx-auto">
               <Briefcase size={48} className="text-cyan-300/60" />
             </div>
-            <h2 className="text-4xl font-black text-white mb-4 tracking-tight">Start Your Journey</h2>
-            <p className="text-white/60 text-lg max-w-md mx-auto mb-10 font-semibold">No applications yet. Add your first one to begin tracking your career path.</p>
-            <button 
-              onClick={() => setShowAddModal(true)}
-              className="px-10 py-4 bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-black rounded-xl hover:shadow-2xl hover:shadow-cyan-500/50 transition-all active:scale-95 uppercase tracking-wider"
-            >
-              Add First Application
+            <h2 className="text-4xl font-black text-gray-900 mb-4 tracking-tight">Start Your Journey</h2>
+            <p className="text-gray-600 text-lg max-w-md mx-auto mb-10 font-semibold">No applications yet. Add your first one to begin tracking your career path.</p>
+            <button className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg shadow-md transition">
+              + Add Application
             </button>
           </div>
         </div>
